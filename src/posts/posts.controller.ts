@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
 import { CreatePostDto } from './types';
+import { Delete } from '@nestjs/common';
 
 @Controller('posts')
 export class PostsController {
