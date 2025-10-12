@@ -1,34 +1,33 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { User } from './user.entity';
+import { PrismaService } from '../prisma.service';
+import { User } from '@prisma/client';
 
 @Injectable()
 export class UserService {
-  constructor(
-    @InjectRepository(User)
-    private userRepository: Repository<User>,
-  ) {}
+  constructor(private prisma: PrismaService) {}
 
   async findAll(): Promise<User[]> {
-    return this.userRepository.find();
+    return this.prisma.user.findMany();
   }
 
-  async findOne(id: number): Promise<User | null> {
-    return this.userRepository.findOne({ where: { id } });
+  async findOne(id: string): Promise<User | null> {
+    return this.prisma.user.findUnique({ where: { id } });
   }
 
   async create(userData: Partial<User>): Promise<User> {
-    const user = this.userRepository.create(userData);
-    return this.userRepository.save(user);
+    return this.prisma.user.create({
+      data: userData as any,
+    });
   }
 
-  async update(id: number, userData: Partial<User>): Promise<User | null> {
-    await this.userRepository.update(id, userData);
-    return this.findOne(id);
+  async update(id: string, userData: Partial<User>): Promise<User | null> {
+    return this.prisma.user.update({
+      where: { id },
+      data: userData,
+    });
   }
 
-  async remove(id: number): Promise<void> {
-    await this.userRepository.delete(id);
+  async remove(id: string): Promise<User> {
+    return this.prisma.user.delete({ where: { id } });
   }
 }

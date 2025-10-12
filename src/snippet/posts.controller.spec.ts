@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { PostsController } from './posts.controller';
-import { CreatePostDto } from './types';
+import { PostsController } from './snippet.controller';
+import { CreateSnippetDto } from './types';
 
 describe('PostsController', () => {
   let controller: PostsController;
@@ -19,11 +19,11 @@ describe('PostsController', () => {
 
   describe('publishPost', () => {
     it('should publish a post and return it with an id', async () => {
-      const createPostDto: CreatePostDto = {
+      const createPostDto: CreateSnippetDto = {
         title: 'Test Post',
         content: 'This is a test post content',
         author: 'Test Author',
-        tags: ['test', 'jest']
+        tags: ['test', 'jest'],
       };
 
       const result = await controller.publishPost(createPostDto);
@@ -33,16 +33,16 @@ describe('PostsController', () => {
         title: 'Test Post',
         content: 'This is a test post content',
         author: 'Test Author',
-        tags: ['test', 'jest']
+        tags: ['test', 'jest'],
       });
     });
 
     it('should log the post data when publishing', async () => {
-      const createPostDto: CreatePostDto = {
+      const createPostDto: CreateSnippetDto = {
         title: 'Another Test Post',
         content: 'Another test content',
         author: 'Another Author',
-        tags: ['test']
+        tags: ['test'],
       };
 
       // Spy on console.log to verify it's called
@@ -50,8 +50,11 @@ describe('PostsController', () => {
 
       await controller.publishPost(createPostDto);
 
-      expect(consoleSpy).toHaveBeenCalledWith('Publishing post:', createPostDto);
-      
+      expect(consoleSpy).toHaveBeenCalledWith(
+        'Publishing post:',
+        createPostDto,
+      );
+
       consoleSpy.mockRestore();
     });
   });
