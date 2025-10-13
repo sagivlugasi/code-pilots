@@ -3,17 +3,19 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql" // Change to your database type
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
   id        String    @id @default(cuid())
   email     String    @unique
+  password  String
   firstName String
   lastName  String
   isActive  Boolean   @default(true)
   createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   snippets  Snippet[]
   reviews   Snippet[] @relation("SnippetReviewers")
 
@@ -23,10 +25,13 @@ model User {
 model Snippet {
   id        String   @id @default(cuid())
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
   title     String
   content   String   @db.Text
   tags      String[]
-  author    User     @relation(fields: [authorId], references: [id])
+  language  String?  // Optional: programming language (e.g., "typescript", "python")
+  isPublic  Boolean  @default(false) // Optional: privacy control
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId  String
   reviewers User[]   @relation("SnippetReviewers")
 
